@@ -1,4 +1,3 @@
-# go-rate-limiter
 **go-rate-limiter** is a middleware that provides an easy to use module for golang developers. Allowing them to quickly integrate a
 rate limiter in a few simple steps. 
 
