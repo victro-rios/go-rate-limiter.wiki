@@ -28,7 +28,7 @@ rate limiter in a few simple steps.
 		}
         // normal behavior 
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(fmt.Sprintf("Thanks for adding host: %s", r.Host)))
+		w.Write([]byte("OK"))
 	})
 ```
 
@@ -44,16 +44,16 @@ rate limiter in a few simple steps.
 		// taking request.Host as a key
         err := rateLimiter.Consume(r.Host, 1)
 		if err != nil {
+			w.Header().Set("Retry-After", err.Headers.RetryAfter)
+			w.Header().Set("X-RateLimit-Limit", err.Headers.X_RateLimit_Limit)
+			w.header().Set("X-RateLimit-Remaining", err.Headers.X_RateLimit_Remaining)
+			w.Header().Set("X-RateLimit-Reset", err.Headers.X_RateLimit_Reset)
 			w.WriteHeader(http.StatusTooManyRequests)
-			w.Header().Add("Retry-After", err.Headers.RetryAfter)
-			w.Header().Add("X-RateLimit-Limit", err.Headers.X_RateLimit_Limit)
-			w.header().Add("X-RateLimit-Remaining", err.Headers.X_RateLimit_Remaining)
-			w.Header().Add("X-RateLimit-Reset", err.Headers.X_RateLimit_Reset)
 			w.Write([]byte("Too many requests"))
 			return
 		}
         // normal behavior 
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(fmt.Sprintf("Thanks for adding host: %s", r.Host)))
+		w.Write([]byte("OK"))
 	})
 ```
