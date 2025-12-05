@@ -19,8 +19,8 @@ rate limiter in a few simple steps.
 	mux := http.NewServeMux()
     // could be GET/POST or any other method
 	mux.HandleFunc("POST /sampleEndpoint", func(w http.ResponseWriter, r *http.Request) {
-		// taking request.Host as a key
-        err := rateLimiter.Consume(r.Host, 1)
+		// taking request.RemoteAddr as a key
+        err := rateLimiter.Consume(r.RemoteAddr, 1)
 		if err != nil {
 			w.WriteHeader(http.StatusTooManyRequests)
 			w.Write([]byte("Too many requests"))
@@ -41,8 +41,8 @@ rate limiter in a few simple steps.
 	mux := http.NewServeMux()
     // could be GET/POST or any other method
 	mux.HandleFunc("POST /sampleEndpoint", func(w http.ResponseWriter, r *http.Request) {
-		// taking request.Host as a key
-        err := rateLimiter.Consume(r.Host, 1)
+		// taking request.RemoteAddr as a key
+        err := rateLimiter.Consume(r.RemoteAddr, 1)
 		if err != nil {
 			w.Header().Set("Retry-After", err.Headers.RetryAfter)
 			w.Header().Set("X-RateLimit-Limit", err.Headers.X_RateLimit_Limit)
